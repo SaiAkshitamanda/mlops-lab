@@ -2,7 +2,7 @@ name: ML CI
 
 on:
   push:
-   branches:[main]
+   branches: [main]
   pull_request:
 
 jobs:
@@ -15,8 +15,8 @@ jobs:
       - name: Install python
         uses: actions/setup-python@v5
         with:
-          python-version:"3.13"
-          cache:pip
+          python-version: "3.13"
+          cache: pip
 
       - name: Install dependencies
         run: pip install -r requirements.txt
