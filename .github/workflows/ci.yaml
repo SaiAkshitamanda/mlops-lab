@@ -4,6 +4,7 @@ on:
   push:
    branches:[main]
   pull_request:
+
 jobs:
   build-and-train:
     runs-on: ubuntu-latest
@@ -14,7 +15,7 @@ jobs:
       - name: Install python
         uses: actions/setup-python@v5
         with:
-          python-verdion:"3.13"
+          python-version:"3.13"
           cache:pip
 
       - name: Install dependencies
@@ -28,7 +29,7 @@ jobs:
 
       - name: Train model
         run: python src/train.py
-        
+
       - name: Save model as a downloadable artifact
         uses: actions/upload-artifact@v4
         with:
